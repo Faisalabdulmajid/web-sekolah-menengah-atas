@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Akademik - SMA Negeri 5 Berkah</title>
+    <meta
+      name="description"
+      content="Informasi lengkap program akademik, kurikulum, dan fasilitas SMA Negeri 5 Berkah"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .page-hero {
+        background: linear-gradient(
+            rgba(44, 90, 160, 0.8),
+            rgba(30, 58, 95, 0.8)
+          ),
+          url("https://images.unsplash.com/photo-1523050854058-8df90110c9d1?w=1920&h=600&fit=crop");
+        background-size: cover;
+        background-position: center;
+        height: 70vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        margin-top: 80px;
+      }
+
+      .page-hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+      }
+
+      .page-hero p {
+        font-size: 1.3rem;
+        max-width: 600px;
+      }
+
+      .academic-programs {
+        padding: 100px 0;
+        background: var(--white);
+      }
+
+      .program-tabs {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 60px;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .tab-btn {
+        padding: 15px 30px;
+        background: var(--bg-light);
+        border: none;
+        border-radius: 50px;
+        color: var(--text-dark);
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 1rem;
+      }
+
+      .tab-btn.active {
+        background: var(--primary-color);
+        color: var(--white);
+      }
+
+      .tab-btn:hover {
+        background: var(--primary-color);
+        color: var(--white);
+      }
+
+      .tab-content {
+        display: none;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      .program-detail {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .program-info h3 {
+        font-size: 2.2rem;
+        color: var(--primary-color);
+        margin-bottom: 20px;
+        font-weight: 700;
+      }
+
+      .program-info p {
+        color: var(--text-light);
+        line-height: 1.8;
+        margin-bottom: 25px;
+      }
+
+      .program-features {
+        list-style: none;
+        padding: 0;
+      }
+
+      .program-features li {
+        padding: 10px 0;
+        color: var(--text-dark);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .program-features li i {
+        color: var(--accent-color);
+        width: 20px;
+      }
+
+      .program-image img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+      }
+
+      .curriculum-section {
+        padding: 100px 0;
+        background: var(--bg-light);
+      }
+
+      .curriculum-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 60px;
+      }
+
+      .curriculum-card {
+        background: var(--white);
+        padding: 40px 30px;
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+        text-align: center;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .curriculum-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--accent-color)
+        );
+      }
+
+      .curriculum-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .curriculum-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 25px;
+        color: var(--white);
+        font-size: 2rem;
+      }
+
+      .curriculum-card h4 {
+        font-size: 1.4rem;
+        color: var(--text-dark);
+        margin-bottom: 15px;
+        font-weight: 600;
+      }
+
+      .curriculum-card p {
+        color: var(--text-light);
+        line-height: 1.6;
+      }
+
+      .subjects-list {
+        margin-top: 20px;
+        text-align: left;
+      }
+
+      .subjects-list ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .subjects-list li {
+        padding: 5px 0;
+        color: var(--text-light);
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .subjects-list li i {
+        color: var(--accent-color);
+        font-size: 0.8rem;
+      }
+
+      .facilities-section {
+        padding: 100px 0;
+        background: var(--white);
+      }
+
+      .facilities-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 40px;
+        margin-top: 60px;
+      }
+
+      .facility-card {
+        background: var(--bg-light);
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: var(--shadow);
+      }
+
+      .facility-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .facility-image {
+        position: relative;
+        overflow: hidden;
+        height: 250px;
+      }
+
+      .facility-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+
+      .facility-card:hover .facility-image img {
+        transform: scale(1.05);
+      }
+
+      .facility-content {
+        padding: 30px;
+      }
+
+      .facility-content h4 {
+        font-size: 1.4rem;
+        color: var(--text-dark);
+        margin-bottom: 15px;
+        font-weight: 600;
+      }
+
+      .facility-content p {
+        color: var(--text-light);
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      .facility-features {
+        list-style: none;
+        padding: 0;
+      }
+
+      .facility-features li {
+        padding: 5px 0;
+        color: var(--text-light);
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .facility-features li i {
+        color: var(--accent-color);
+        width: 16px;
+      }
+
+      .achievements-section {
+        padding: 100px 0;
+        background: var(--bg-light);
+      }
+
+      .achievements-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        margin-top: 60px;
+      }
+
+      .achievement-card {
+        background: var(--white);
+        padding: 40px 30px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .achievement-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--accent-color),
+          var(--primary-color)
+        );
+      }
+
+      .achievement-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .achievement-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(
+          135deg,
+          var(--accent-color),
+          var(--primary-color)
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 25px;
+        color: var(--white);
+        font-size: 2rem;
+      }
+
+      .achievement-card h4 {
+        font-size: 1.3rem;
+        color: var(--text-dark);
+        margin-bottom: 15px;
+        font-weight: 600;
+      }
+
+      .achievement-card p {
+        color: var(--text-light);
+        line-height: 1.6;
+      }
+
+      @media (max-width: 768px) {
+        .page-hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .page-hero p {
+          font-size: 1.1rem;
+        }
+
+        .program-detail {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .program-tabs {
+          justify-content: flex-start;
+          overflow-x: auto;
+          padding-bottom: 10px;
+        }
+
+        .tab-btn {
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header & Navigation -->
+    <header class="header">
+      <nav class="navbar">
+        <div class="nav-container">
+          <div class="nav-logo">
+            <img
+              src="../images/logo.png"
+              alt="Logo SMA Negeri 5 Berkah"
+              class="logo-img"
+            />
+            <div class="school-info">
+              <h1>SMA Negeri 5 Berkah</h1>
+              <p>Unggul dalam Prestasi, Mulia dalam Budi Pekerti</p>
+            </div>
+          </div>
+
+          <ul class="nav-menu">
+            <li class="nav-item">
+              <a href="../index.html" class="nav-link">Beranda</a>
+            </li>
+            <li class="nav-item">
+              <a href="profil.html" class="nav-link">Profil</a>
+            </li>
+            <li class="nav-item">
+              <a href="akademik.html" class="nav-link active">Akademik</a>
+            </li>
+            <li class="nav-item">
+              <a href="kegiatan.html" class="nav-link">Kegiatan</a>
+            </li>
+            <li class="nav-item">
+              <a href="../index.html#kontak" class="nav-link">Kontak</a>
+            </li>
+          </ul>
+
+          <div class="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="container">
+        <h1>Program Akademik</h1>
+        <p>
+          Memberikan pendidikan berkualitas tinggi dengan kurikulum terdepan dan
+          fasilitas modern untuk mengembangkan potensi siswa
+        </p>
+      </div>
+    </section>
+
+    <!-- Academic Programs -->
+    <section class="academic-programs">
+      <div class="container">
+        <div class="section-header">
+          <h2>Program Peminatan</h2>
+          <p>
+            Tiga program peminatan yang disesuaikan dengan minat dan bakat siswa
+            untuk persiapan pendidikan tinggi
+          </p>
+        </div>
+
+        <div class="program-tabs">
+          <button class="tab-btn active" data-tab="ipa">Program IPA</button>
+          <button class="tab-btn" data-tab="ips">Program IPS</button>
+          <button class="tab-btn" data-tab="bahasa">Program Bahasa</button>
+        </div>
+
+        <div id="ipa" class="tab-content active">
+          <div class="program-detail">
+            <div class="program-info">
+              <h3>Program Ilmu Pengetahuan Alam</h3>
+              <p>
+                Program IPA dirancang untuk siswa yang memiliki minat dan bakat
+                dalam bidang sains dan teknologi. Program ini mempersiapkan
+                siswa untuk melanjutkan pendidikan di fakultas kedokteran,
+                teknik, farmasi, dan bidang sains lainnya.
+              </p>
+              <p>
+                Dengan metode pembelajaran yang menggabungkan teori dan praktik,
+                siswa akan mendapatkan pemahaman mendalam tentang konsep-konsep
+                ilmiah dan kemampuan berpikir analitis yang kuat.
+              </p>
+              <ul class="program-features">
+                <li>
+                  <i class="fas fa-check"></i> Laboratorium IPA yang lengkap dan
+                  modern
+                </li>
+                <li>
+                  <i class="fas fa-check"></i> Praktek lapangan dan kunjungan
+                  industri rutin
+                </li>
+                <li>
+                  <i class="fas fa-check"></i> Olimpiade sains tingkat nasional
+                  dan internasional
+                </li>
+                <li>
+                  <i class="fas fa-check"></i> Program persiapan UTBK dan ujian
+                  mandiri PTN
+                </li>
+                <li>
+                  <i class="fas fa-check"></i> Kerjasama dengan universitas
+                  ternama
+                </li>
+              </ul>
+            </div>
+            <div class="program-image">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=400&fit=crop"
+                alt="Program IPA"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div id="ips" class="tab-content">
+          <div class="program-detail">
+            <div class="program-info">
+              <h3>Program Ilmu Pengetahuan Sosial</h3>
+              <p>
+                Program IPS mengembangkan pemahaman siswa tentang dinamika
+                sosial, ekonomi, dan politik. Program ini ideal bagi siswa yang
+                tertarik pada bidang hukum, ekonomi, hubungan internasional, dan
+                ilmu sosial lainnya.
+              </p>
+              <p>
+                Pembelajaran difokuskan pada pengembangan kemampuan berpikir
+                kritis, analisis sosial, dan kepemimpinan yang akan berguna
+                dalam berbagai bidang karir di masa depan.
+              </p>
+              <ul class="program-features">
+                <li>
+                  <i class="fas fa-check"></i> Simulasi ekonomi dan perdagangan
+                  internasional
+                </li>
+                <li>
+                  <i class="fas fa-check"></i> Model United Nations (MUN) dan
+                  debat
+                </li>
+                <li>
+                  <i class="fas fa-check"></i> Kunjungan ke lembaga pemerintahan
+                  dan keuangan
+                </li>
+                <li>
+                  <i class="fas fa-check"></i> Program magang di perusahaan dan
+                  NGO
+                </li>
+                <li>
+                  <i class="fas fa-check"></i> Persiapan tes masuk fakultas
+                  hukum dan ekonomi
+                </li>
+              </ul>
+            </div>
+            <div class="program-image">
+              <img
+                src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=400&fit=crop"
+                alt="Program IPS"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div id="bahasa" class="tab-content">
+          <div class="program-detail">
+            <div class="program-info">
+              <h3>Program Bahasa dan Budaya</h3>
+              <p>
+                Program Bahasa mengembangkan kemampuan siswa dalam komunikasi
+                multibahasa dan pemahaman lintas budaya. Program ini cocok untuk
+                siswa yang ingin berkarir di bidang diplomasi, pariwisata,
+                media, dan komunikasi internasional.
+              </p>
+              <p>
+                Siswa akan menguasai bahasa Indonesia, Inggris, dan bahasa asing
+                lainnya, serta memahami aspek budaya yang terkait dengan setiap
+                bahasa yang dipelajari.
+              </p>
+              <ul class="program-features">
+                <li>
+                  <i class="fas fa-check"></i> Pembelajaran 4 bahasa: Indonesia,
+                  Inggris, Mandarin, Jepang
+                </li>
+                <li>
+                  <i class="fas fa-check"></i> Program pertukaran siswa
+                  internasional
+                </li>
+                <li>
+                  <i class="fas fa-check"></i> Sertifikasi bahasa internasional
+                  (TOEFL, IELTS, HSK)
+                </li>
+                <li>
+                  <i class="fas fa-check"></i> Festival budaya dan lomba
+                  storytelling
+                </li>
+                <li>
+                  <i class="fas fa-check"></i> Kerjasama dengan kedutaan besar
+                </li>
+              </ul>
+            </div>
+            <div class="program-image">
+              <img
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&h=400&fit=crop"
+                alt="Program Bahasa"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curriculum -->
+    <section class="curriculum-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Kurikulum Merdeka</h2>
+          <p>
+            Implementasi Kurikulum Merdeka yang berfokus pada pengembangan
+            karakter dan kompetensi siswa
+          </p>
+        </div>
+
+        <div class="curriculum-grid">
+          <div class="curriculum-card">
+            <div class="curriculum-icon">
+              <i class="fas fa-book-open"></i>
+            </div>
+            <h4>Mata Pelajaran Umum</h4>
+            <p>
+              Mata pelajaran wajib yang harus dikuasai semua siswa sebagai dasar
+              pendidikan menengah
+            </p>
+            <div class="subjects-list">
+              <ul>
+                <li>
+                  <i class="fas fa-circle"></i> Pendidikan Agama dan Budi
+                  Pekerti
+                </li>
+                <li><i class="fas fa-circle"></i> Pendidikan Pancasila</li>
+                <li><i class="fas fa-circle"></i> Bahasa Indonesia</li>
+                <li><i class="fas fa-circle"></i> Matematika (Wajib)</li>
+                <li><i class="fas fa-circle"></i> Sejarah Indonesia</li>
+                <li><i class="fas fa-circle"></i> Bahasa Inggris</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="curriculum-card">
+            <div class="curriculum-icon">
+              <i class="fas fa-microscope"></i>
+            </div>
+            <h4>Mata Pelajaran Peminatan</h4>
+            <p>
+              Mata pelajaran sesuai dengan program peminatan yang dipilih siswa
+            </p>
+            <div class="subjects-list">
+              <ul>
+                <li><i class="fas fa-circle"></i> Matematika (Peminatan)</li>
+                <li><i class="fas fa-circle"></i> Fisika</li>
+                <li><i class="fas fa-circle"></i> Kimia</li>
+                <li><i class="fas fa-circle"></i> Biologi</li>
+                <li><i class="fas fa-circle"></i> Geografi</li>
+                <li><i class="fas fa-circle"></i> Sosiologi</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="curriculum-card">
+            <div class="curriculum-icon">
+              <i class="fas fa-palette"></i>
+            </div>
+            <h4>Mata Pelajaran Pilihan</h4>
+            <p>
+              Mata pelajaran yang dapat dipilih siswa sesuai minat dan rencana
+              karir masa depan
+            </p>
+            <div class="subjects-list">
+              <ul>
+                <li><i class="fas fa-circle"></i> Informatika</li>
+                <li><i class="fas fa-circle"></i> Seni Budaya</li>
+                <li>
+                  <i class="fas fa-circle"></i> Prakarya dan Kewirausahaan
+                </li>
+                <li><i class="fas fa-circle"></i> Bahasa Daerah</li>
+                <li>
+                  <i class="fas fa-circle"></i> Bahasa Asing (Mandarin/Jepang)
+                </li>
+                <li><i class="fas fa-circle"></i> Pendidikan Jasmani</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="curriculum-card">
+            <div class="curriculum-icon">
+              <i class="fas fa-project-diagram"></i>
+            </div>
+            <h4>Projek Penguatan Profil Pelajar Pancasila</h4>
+            <p>
+              Kegiatan pembelajaran lintas disiplin untuk mengembangkan karakter
+              dan kompetensi
+            </p>
+            <div class="subjects-list">
+              <ul>
+                <li>
+                  <i class="fas fa-circle"></i> Beriman dan Bertakwa kepada
+                  Tuhan YME
+                </li>
+                <li><i class="fas fa-circle"></i> Berkebinekaan Global</li>
+                <li><i class="fas fa-circle"></i> Bergotong Royong</li>
+                <li><i class="fas fa-circle"></i> Mandiri</li>
+                <li><i class="fas fa-circle"></i> Bernalar Kritis</li>
+                <li><i class="fas fa-circle"></i> Kreatif</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facilities -->
+    <section class="facilities-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Fasilitas Sekolah</h2>
+          <p>
+            Fasilitas modern dan lengkap untuk mendukung proses pembelajaran
+            yang optimal
+          </p>
+        </div>
+
+        <div class="facilities-grid">
+          <div class="facility-card">
+            <div class="facility-image">
+              <img
+                src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&h=250&fit=crop"
+                alt="Ruang Kelas"
+              />
+            </div>
+            <div class="facility-content">
+              <h4>Ruang Kelas Modern</h4>
+              <p>
+                Ruang kelas yang nyaman dan dilengkapi dengan teknologi
+                pembelajaran terkini untuk menciptakan suasana belajar yang
+                kondusif.
+              </p>
+              <ul class="facility-features">
+                <li><i class="fas fa-tv"></i> Smart TV dan Proyektor</li>
+                <li><i class="fas fa-wifi"></i> WiFi High Speed</li>
+                <li>
+                  <i class="fas fa-snowflake"></i> AC dan Ventilasi yang Baik
+                </li>
+                <li><i class="fas fa-chair"></i> Meja dan Kursi Ergonomis</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="facility-card">
+            <div class="facility-image">
+              <img
+                src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600&h=250&fit=crop"
+                alt="Laboratorium"
+              />
+            </div>
+            <div class="facility-content">
+              <h4>Laboratorium IPA</h4>
+              <p>
+                Laboratorium lengkap untuk praktikum Fisika, Kimia, dan Biologi
+                dengan peralatan modern dan aman.
+              </p>
+              <ul class="facility-features">
+                <li><i class="fas fa-flask"></i> Alat Praktikum Lengkap</li>
+                <li><i class="fas fa-microscope"></i> Mikroskop Digital</li>
+                <li>
+                  <i class="fas fa-shield-alt"></i> Standar Keamanan Tinggi
+                </li>
+                <li><i class="fas fa-users"></i> Kapasitas 30 Siswa</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="facility-card">
+            <div class="facility-image">
+              <img
+                src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&h=250&fit=crop"
+                alt="Perpustakaan"
+              />
+            </div>
+            <div class="facility-content">
+              <h4>Perpustakaan Digital</h4>
+              <p>
+                Perpustakaan modern dengan koleksi buku fisik dan digital yang
+                lengkap serta area baca yang nyaman.
+              </p>
+              <ul class="facility-features">
+                <li><i class="fas fa-book"></i> 15,000+ Koleksi Buku</li>
+                <li>
+                  <i class="fas fa-laptop"></i> E-Library dan Database Online
+                </li>
+                <li><i class="fas fa-couch"></i> Area Baca yang Nyaman</li>
+                <li><i class="fas fa-search"></i> Sistem Pencarian Digital</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="facility-card">
+            <div class="facility-image">
+              <img
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&h=250&fit=crop"
+                alt="Lab Komputer"
+              />
+            </div>
+            <div class="facility-content">
+              <h4>Laboratorium Komputer</h4>
+              <p>
+                Lab komputer dengan perangkat terbaru untuk pembelajaran
+                informatika dan teknologi informasi.
+              </p>
+              <ul class="facility-features">
+                <li><i class="fas fa-desktop"></i> 40 Unit Komputer Terbaru</li>
+                <li>
+                  <i class="fas fa-code"></i> Software Pembelajaran Lengkap
+                </li>
+                <li>
+                  <i class="fas fa-network-wired"></i> Jaringan Internet Cepat
+                </li>
+                <li><i class="fas fa-tools"></i> Perangkat Multimedia</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="facility-card">
+            <div class="facility-image">
+              <img
+                src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=250&fit=crop"
+                alt="Aula"
+              />
+            </div>
+            <div class="facility-content">
+              <h4>Aula Serbaguna</h4>
+              <p>
+                Aula besar yang digunakan untuk kegiatan sekolah, pertunjukan
+                seni, dan acara penting lainnya.
+              </p>
+              <ul class="facility-features">
+                <li><i class="fas fa-users"></i> Kapasitas 800 Orang</li>
+                <li>
+                  <i class="fas fa-microphone"></i> Sound System Professional
+                </li>
+                <li>
+                  <i class="fas fa-lightbulb"></i> Sistem Pencahayaan Panggung
+                </li>
+                <li><i class="fas fa-video"></i> Fasilitas Live Streaming</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="facility-card">
+            <div class="facility-image">
+              <img
+                src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=250&fit=crop"
+                alt="Lapangan Olahraga"
+              />
+            </div>
+            <div class="facility-content">
+              <h4>Lapangan Olahraga</h4>
+              <p>
+                Fasilitas olahraga lengkap untuk berbagai jenis kegiatan fisik
+                dan kompetisi olahraga.
+              </p>
+              <ul class="facility-features">
+                <li>
+                  <i class="fas fa-basketball-ball"></i> Lapangan Basket Indoor
+                </li>
+                <li><i class="fas fa-volleyball-ball"></i> Lapangan Voli</li>
+                <li><i class="fas fa-running"></i> Lintasan Lari 400m</li>
+                <li>
+                  <i class="fas fa-table-tennis-paddle-ball"></i> Hall Badminton
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements -->
+    <section class="achievements-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Prestasi Akademik</h2>
+          <p>
+            Berbagai pencapaian membanggakan yang diraih siswa dalam bidang
+            akademik
+          </p>
+        </div>
+
+        <div class="achievements-grid">
+          <div class="achievement-card">
+            <div class="achievement-icon">
+              <i class="fas fa-medal"></i>
+            </div>
+            <h4>Olimpiade Sains Nasional</h4>
+            <p>
+              Juara 1, 2, dan 3 dalam berbagai cabang OSN tingkat provinsi dan
+              nasional bidang Matematika, Fisika, Kimia, dan Biologi.
+            </p>
+          </div>
+
+          <div class="achievement-card">
+            <div class="achievement-icon">
+              <i class="fas fa-globe"></i>
+            </div>
+            <h4>Kompetisi Internasional</h4>
+            <p>
+              Meraih medali emas dalam International Mathematics Olympiad dan
+              World Scholar's Cup di tingkat Asia Pasifik.
+            </p>
+          </div>
+
+          <div class="achievement-card">
+            <div class="achievement-icon">
+              <i class="fas fa-university"></i>
+            </div>
+            <h4>Tingkat Kelulusan PTN</h4>
+            <p>
+              95% lulusan diterima di perguruan tinggi negeri favorit termasuk
+              UI, ITB, UGM, dan universitas top lainnya.
+            </p>
+          </div>
+
+          <div class="achievement-card">
+            <div class="achievement-icon">
+              <i class="fas fa-certificate"></i>
+            </div>
+            <h4>Sertifikasi Bahasa</h4>
+            <p>
+              100% siswa program bahasa berhasil meraih sertifikat TOEFL dengan
+              skor minimal 550 dan HSK Level 4.
+            </p>
+          </div>
+
+          <div class="achievement-card">
+            <div class="achievement-icon">
+              <i class="fas fa-code"></i>
+            </div>
+            <h4>Kompetisi Programming</h4>
+            <p>
+              Juara dalam berbagai kompetisi pemrograman tingkat nasional
+              termasuk TOKI dan Gemastik.
+            </p>
+          </div>
+
+          <div class="achievement-card">
+            <div class="achievement-icon">
+              <i class="fas fa-lightbulb"></i>
+            </div>
+            <h4>Inovasi dan Penelitian</h4>
+            <p>
+              Siswa berhasil meraih berbagai penghargaan dalam kompetisi karya
+              ilmiah remaja dan inovasi teknologi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <div class="footer-logo">
+              <img
+                src="../images/logo.png"
+                alt="Logo"
+                class="footer-logo-img"
+              />
+              <h3>SMA Negeri 5 Berkah</h3>
+            </div>
+            <p>Unggul dalam Prestasi, Mulia dalam Budi Pekerti</p>
+          </div>
+
+          <div class="footer-section">
+            <h4>Navigasi</h4>
+            <ul>
+              <li><a href="../index.html">Beranda</a></li>
+              <li><a href="profil.html">Profil</a></li>
+              <li><a href="akademik.html">Akademik</a></li>
+              <li><a href="kegiatan.html">Kegiatan</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h4>Kontak</h4>
+            <ul>
+              <li>
+                <i class="fas fa-map-marker-alt"></i> Jl. Pendidikan No. 123,
+                Jakarta
+              </li>
+              <li><i class="fas fa-phone"></i> (021) 1234-5678</li>
+              <li>
+                <i class="fas fa-envelope"></i> info@sman5berkah.sch.id
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h4>Ikuti Kami</h4>
+            <div class="footer-social">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2025 SMA Negeri 5 Berkah. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script>
+      // Tab functionality for academic programs
+      document.addEventListener("DOMContentLoaded", function () {
+        const tabBtns = document.querySelectorAll(".tab-btn");
+        const tabContents = document.querySelectorAll(".tab-content");
+
+        tabBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const targetTab = btn.getAttribute("data-tab");
+
+            // Remove active class from all buttons and contents
+            tabBtns.forEach((b) => b.classList.remove("active"));
+            tabContents.forEach((content) =>
+              content.classList.remove("active")
+            );
+
+            // Add active class to clicked button and corresponding content
+            btn.classList.add("active");
+            document.getElementById(targetTab).classList.add("active");
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

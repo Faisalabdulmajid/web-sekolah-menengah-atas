@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Disallow access to admin or private directories (if any)
+Disallow: /admin/
+Disallow: /private/
+
+# Allow access to CSS and JS files
+Allow: /css/
+Allow: /js/
+Allow: /images/
+
+# Sitemap location
+Sitemap: https://your-username.github.io/web-sekolah/sitemap.xml

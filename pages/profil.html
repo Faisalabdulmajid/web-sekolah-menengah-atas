@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profil Sekolah - SMA Negeri 5 Berkah</title>
+    <meta
+      name="description"
+      content="Profil lengkap SMA Negeri 5 Berkah - Sejarah, Visi Misi, dan identitas sekolah"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .page-hero {
+        background: linear-gradient(
+            rgba(44, 90, 160, 0.8),
+            rgba(30, 58, 95, 0.8)
+          ),
+          url("https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1920&h=600&fit=crop");
+        background-size: cover;
+        background-position: center;
+        height: 70vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        margin-top: 80px;
+      }
+
+      .page-hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+      }
+
+      .page-hero p {
+        font-size: 1.3rem;
+        max-width: 600px;
+      }
+
+      .profile-section {
+        padding: 100px 0;
+      }
+
+      .profile-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+        margin-bottom: 80px;
+      }
+
+      .profile-text h2 {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 20px;
+        font-weight: 700;
+      }
+
+      .profile-text p {
+        color: var(--text-light);
+        line-height: 1.8;
+        margin-bottom: 20px;
+      }
+
+      .profile-image img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+      }
+
+      .vision-mission {
+        background: var(--bg-light);
+        padding: 80px 0;
+      }
+
+      .vm-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+      }
+
+      .vm-card {
+        background: var(--white);
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .vm-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--accent-color)
+        );
+      }
+
+      .vm-card h3 {
+        font-size: 2rem;
+        color: var(--primary-color);
+        margin-bottom: 20px;
+        font-weight: 700;
+      }
+
+      .vm-card p {
+        color: var(--text-light);
+        line-height: 1.8;
+        margin-bottom: 20px;
+      }
+
+      .vm-card ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .vm-card ul li {
+        color: var(--text-light);
+        margin-bottom: 10px;
+        padding-left: 25px;
+        position: relative;
+      }
+
+      .vm-card ul li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: var(--accent-color);
+        font-weight: bold;
+      }
+
+      .values-section {
+        padding: 100px 0;
+        background: var(--white);
+      }
+
+      .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        margin-top: 60px;
+      }
+
+      .value-card {
+        text-align: center;
+        padding: 40px 30px;
+        background: var(--bg-light);
+        border-radius: 15px;
+        transition: all 0.3s ease;
+      }
+
+      .value-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow);
+      }
+
+      .value-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        color: var(--white);
+        font-size: 2rem;
+      }
+
+      .value-card h4 {
+        font-size: 1.3rem;
+        color: var(--text-dark);
+        margin-bottom: 15px;
+        font-weight: 600;
+      }
+
+      .value-card p {
+        color: var(--text-light);
+        line-height: 1.6;
+      }
+
+      .history-section {
+        padding: 100px 0;
+        background: var(--bg-light);
+      }
+
+      .timeline {
+        max-width: 800px;
+        margin: 60px auto 0;
+        position: relative;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4px;
+        height: 100%;
+        background: var(--primary-color);
+      }
+
+      .timeline-item {
+        margin-bottom: 50px;
+        position: relative;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-content {
+        margin-left: 0;
+        margin-right: calc(50% + 30px);
+        text-align: right;
+      }
+
+      .timeline-item:nth-child(even) .timeline-content {
+        margin-left: calc(50% + 30px);
+        margin-right: 0;
+      }
+
+      .timeline-content {
+        background: var(--white);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+        position: relative;
+      }
+
+      .timeline-year {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--accent-color);
+        color: var(--white);
+        padding: 10px 20px;
+        border-radius: 20px;
+        font-weight: 700;
+        top: -15px;
+      }
+
+      .timeline-content h4 {
+        color: var(--primary-color);
+        margin-bottom: 10px;
+        font-weight: 600;
+      }
+
+      .timeline-content p {
+        color: var(--text-light);
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      .leadership-section {
+        padding: 100px 0;
+        background: var(--white);
+      }
+
+      .leadership-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+        margin-top: 60px;
+      }
+
+      .leader-card {
+        text-align: center;
+        background: var(--bg-light);
+        padding: 40px 30px;
+        border-radius: 15px;
+        transition: all 0.3s ease;
+      }
+
+      .leader-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow);
+      }
+
+      .leader-photo {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        margin: 0 auto 20px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+
+      .leader-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .leader-card h4 {
+        color: var(--text-dark);
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+
+      .leader-position {
+        color: var(--primary-color);
+        font-weight: 500;
+        margin-bottom: 15px;
+      }
+
+      .leader-card p {
+        color: var(--text-light);
+        line-height: 1.6;
+        font-size: 0.95rem;
+      }
+
+      @media (max-width: 768px) {
+        .page-hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .page-hero p {
+          font-size: 1.1rem;
+        }
+
+        .profile-content {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .vm-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .timeline::before {
+          left: 30px;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content,
+        .timeline-item:nth-child(even) .timeline-content {
+          margin-left: 60px;
+          margin-right: 0;
+          text-align: left;
+        }
+
+        .timeline-year {
+          left: 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header & Navigation -->
+    <header class="header">
+      <nav class="navbar">
+        <div class="nav-container">
+          <div class="nav-logo">
+            <img
+              src="../images/logo.png"
+              alt="Logo SMA Negeri 5 Berkah"
+              class="logo-img"
+            />
+            <div class="school-info">
+              <h1>SMA Negeri 5 Berkah</h1>
+              <p>Unggul dalam Prestasi, Mulia dalam Budi Pekerti</p>
+            </div>
+          </div>
+
+          <ul class="nav-menu">
+            <li class="nav-item">
+              <a href="../index.html" class="nav-link">Beranda</a>
+            </li>
+            <li class="nav-item">
+              <a href="profil.html" class="nav-link active">Profil</a>
+            </li>
+            <li class="nav-item">
+              <a href="akademik.html" class="nav-link">Akademik</a>
+            </li>
+            <li class="nav-item">
+              <a href="kegiatan.html" class="nav-link">Kegiatan</a>
+            </li>
+            <li class="nav-item">
+              <a href="../index.html#kontak" class="nav-link">Kontak</a>
+            </li>
+          </ul>
+
+          <div class="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="container">
+        <h1>Profil Sekolah</h1>
+        <p>
+          Mengenal lebih dalam tentang SMA Negeri 5 Berkah, sekolah yang
+          berkomitmen menghasilkan generasi unggul dan berkarakter
+        </p>
+      </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section class="profile-section">
+      <div class="container">
+        <div class="profile-content">
+          <div class="profile-text">
+            <h2>Tentang Kami</h2>
+            <p>
+              SMA Negeri 5 Berkah didirikan pada tahun 1985 dengan visi menjadi
+              sekolah unggulan yang menghasilkan lulusan berkualitas tinggi dan
+              berkarakter kuat. Terletak di kawasan strategis Jakarta Selatan,
+              sekolah kami telah menjadi pilihan utama para orang tua untuk
+              pendidikan putra-putri mereka.
+            </p>
+
+            <p>
+              Dengan pengalaman lebih dari 38 tahun dalam dunia pendidikan, kami
+              telah meluluskan ribuan siswa yang kini sukses di berbagai bidang,
+              baik di dalam maupun luar negeri. Komitmen kami adalah memberikan
+              pendidikan terbaik yang memadukan kurikulum nasional dengan
+              nilai-nilai karakter bangsa Indonesia.
+            </p>
+
+            <p>
+              Didukung oleh tenaga pendidik profesional dan fasilitas modern,
+              SMA Negeri 5 Berkah terus berinovasi dalam metode pembelajaran
+              untuk mempersiapkan siswa menghadapi tantangan masa depan.
+            </p>
+          </div>
+          <div class="profile-image">
+            <img
+              src="https://images.unsplash.com/photo-1562774053-701939374585?w=600&h=400&fit=crop"
+              alt="Gedung SMA Negeri 5 Berkah"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vision & Mission -->
+    <section class="vision-mission">
+      <div class="container">
+        <div class="section-header">
+          <h2>Visi & Misi</h2>
+          <p>
+            Landasan filosofis yang mengarahkan seluruh kegiatan pendidikan di
+            sekolah kami
+          </p>
+        </div>
+
+        <div class="vm-grid">
+          <div class="vm-card">
+            <h3><i class="fas fa-eye"></i> Visi</h3>
+            <p>
+              Menjadi sekolah menengah atas unggulan yang menghasilkan lulusan
+              berkarakter mulia, berprestasi akademik tinggi, dan siap
+              menghadapi tantangan global dengan tetap berpegang teguh pada
+              nilai-nilai Pancasila dan budaya Indonesia.
+            </p>
+          </div>
+
+          <div class="vm-card">
+            <h3><i class="fas fa-bullseye"></i> Misi</h3>
+            <ul>
+              <li>
+                Menyelenggarakan pendidikan berkualitas tinggi sesuai standar
+                nasional dan internasional
+              </li>
+              <li>
+                Mengembangkan potensi akademik dan non-akademik siswa secara
+                optimal
+              </li>
+              <li>Menanamkan nilai-nilai karakter, moral, dan akhlak mulia</li>
+              <li>
+                Mempersiapkan siswa untuk melanjutkan ke perguruan tinggi
+                terbaik
+              </li>
+              <li>Menumbuhkan jiwa kepemimpinan dan kewirausahaan</li>
+              <li>Mengembangkan kemampuan berbahasa Indonesia dan Inggris</li>
+              <li>
+                Melestarikan budaya dan nilai-nilai kearifan lokal Indonesia
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Nilai-Nilai Sekolah</h2>
+          <p>
+            Nilai-nilai fundamental yang menjadi pedoman dalam setiap aspek
+            kehidupan sekolah
+          </p>
+        </div>
+
+        <div class="values-grid">
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fas fa-heart"></i>
+            </div>
+            <h4>Integritas</h4>
+            <p>
+              Kejujuran, transparansi, dan konsistensi dalam setiap tindakan dan
+              keputusan yang diambil.
+            </p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fas fa-star"></i>
+            </div>
+            <h4>Keunggulan</h4>
+            <p>
+              Komitmen untuk selalu memberikan yang terbaik dalam setiap aspek
+              pendidikan dan pembelajaran.
+            </p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fas fa-hands-helping"></i>
+            </div>
+            <h4>Kerjasama</h4>
+            <p>
+              Membangun sinergi positif antara siswa, guru, orang tua, dan
+              masyarakat untuk kemajuan bersama.
+            </p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fas fa-lightbulb"></i>
+            </div>
+            <h4>Inovasi</h4>
+            <p>
+              Keterbukaan terhadap perubahan dan pengembangan metode
+              pembelajaran yang lebih efektif.
+            </p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fas fa-flag"></i>
+            </div>
+            <h4>Nasionalisme</h4>
+            <p>
+              Cinta tanah air dan bangga menjadi bagian dari Indonesia dengan
+              menjunjung tinggi Pancasila.
+            </p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fas fa-balance-scale"></i>
+            </div>
+            <h4>Keadilan</h4>
+            <p>
+              Memberikan kesempatan yang sama kepada semua siswa untuk
+              berkembang sesuai potensinya.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="history-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Sejarah Sekolah</h2>
+          <p>
+            Perjalanan panjang SMA Negeri 5 Berkah dalam dunia pendidikan
+            Indonesia
+          </p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-year">1985</div>
+            <div class="timeline-content">
+              <h4>Pendirian Sekolah</h4>
+              <p>
+                SMA Negeri 5 Berkah didirikan dengan 3 kelas dan 90 siswa
+                perdana, dimulai dari gedung sederhana namun penuh semangat
+                untuk memberikan pendidikan berkualitas.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-year">1990</div>
+            <div class="timeline-content">
+              <h4>Akreditasi Pertama</h4>
+              <p>
+                Meraih akreditasi B dari Departemen Pendidikan dan Kebudayaan,
+                menjadi tonggak pencapaian kualitas pendidikan yang diakui
+                secara resmi.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-year">1995</div>
+            <div class="timeline-content">
+              <h4>Perluasan Fasilitas</h4>
+              <p>
+                Pembangunan gedung baru dengan fasilitas laboratorium IPA,
+                perpustakaan modern, dan ruang seni budaya untuk mendukung
+                pembelajaran yang lebih komprehensif.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-year">2000</div>
+            <div class="timeline-content">
+              <h4>Era Digital</h4>
+              <p>
+                Implementasi sistem komputer dan internet untuk pertama kalinya,
+                membuka akses siswa kepada teknologi informasi dan komunikasi
+                modern.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-year">2005</div>
+            <div class="timeline-content">
+              <h4>Akreditasi A</h4>
+              <p>
+                Berhasil meraih akreditasi A dari Badan Akreditasi Nasional
+                Sekolah/Madrasah (BAN-S/M), mengukuhkan posisi sebagai sekolah
+                unggulan.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-year">2010</div>
+            <div class="timeline-content">
+              <h4>Sekolah Berstandar Nasional</h4>
+              <p>
+                Ditetapkan sebagai Sekolah Berstandar Nasional (SBN) dan mulai
+                mengimplementasikan kurikulum tingkat satuan pendidikan.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-year">2015</div>
+            <div class="timeline-content">
+              <h4>Kurikulum 2013</h4>
+              <p>
+                Implementasi penuh Kurikulum 2013 dengan pendekatan saintifik
+                dan penguatan pendidikan karakter sebagai bagian integral
+                pembelajaran.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-year">2020</div>
+            <div class="timeline-content">
+              <h4>Adaptasi Digital</h4>
+              <p>
+                Transformasi digital dalam pembelajaran dengan sistem e-learning
+                terintegrasi, mempertahankan kualitas pendidikan di era pandemi.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-year">2023</div>
+            <div class="timeline-content">
+              <h4>Kurikulum Merdeka</h4>
+              <p>
+                Implementasi Kurikulum Merdeka dengan fokus pada pengembangan
+                profil pelajar Pancasila dan pembelajaran yang lebih fleksibel
+                dan inovatif.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section class="leadership-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Pimpinan Sekolah</h2>
+          <p>
+            Tim kepemimpinan yang berpengalaman dan berkomitmen untuk kemajuan
+            pendidikan
+          </p>
+        </div>
+
+        <div class="leadership-grid">
+          <div class="leader-card">
+            <div class="leader-photo">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face"
+                alt="Kepala Sekolah"
+              />
+            </div>
+            <h4>Drs. Ahmad Sudrajat, M.Pd</h4>
+            <p class="leader-position">Kepala Sekolah</p>
+            <p>
+              Memimpin SMA Negeri 5 Berkah sejak 2018 dengan visi mengembangkan
+              sekolah menjadi institusi pendidikan terdepan yang menghasilkan
+              lulusan berkarakter dan berprestasi.
+            </p>
+          </div>
+
+          <div class="leader-card">
+            <div class="leader-photo">
+              <img
+                src="https://images.unsplash.com/photo-1494790108755-2616c04c72a6?w=300&h=300&fit=crop&crop=face"
+                alt="Wakil Kepala Sekolah Kurikulum"
+              />
+            </div>
+            <h4>Dr. Siti Nurhasanah, S.Pd</h4>
+            <p class="leader-position">Wakil Kepala Sekolah Bidang Kurikulum</p>
+            <p>
+              Mengelola dan mengembangkan kurikulum sekolah dengan fokus pada
+              inovasi pembelajaran dan peningkatan kualitas akademik siswa.
+            </p>
+          </div>
+
+          <div class="leader-card">
+            <div class="leader-photo">
+              <img
+                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face"
+                alt="Wakil Kepala Sekolah Kesiswaan"
+              />
+            </div>
+            <h4>Bambang Wicaksono, S.Pd, M.Si</h4>
+            <p class="leader-position">Wakil Kepala Sekolah Bidang Kesiswaan</p>
+            <p>
+              Bertanggung jawab atas pembinaan karakter siswa, kegiatan
+              ekstrakurikuler, dan pengembangan bakat minat siswa.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <div class="footer-logo">
+              <img
+                src="../images/logo.png"
+                alt="Logo"
+                class="footer-logo-img"
+              />
+              <h3>SMA Negeri 5 Berkah</h3>
+            </div>
+            <p>Unggul dalam Prestasi, Mulia dalam Budi Pekerti</p>
+          </div>
+
+          <div class="footer-section">
+            <h4>Navigasi</h4>
+            <ul>
+              <li><a href="../index.html">Beranda</a></li>
+              <li><a href="profil.html">Profil</a></li>
+              <li><a href="akademik.html">Akademik</a></li>
+              <li><a href="kegiatan.html">Kegiatan</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h4>Kontak</h4>
+            <ul>
+              <li>
+                <i class="fas fa-map-marker-alt"></i> Jl. Pendidikan No. 123,
+                Jakarta
+              </li>
+              <li><i class="fas fa-phone"></i> (021) 1234-5678</li>
+              <li><i class="fas fa-envelope"></i> info@sman5berkah.sch.id</li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h4>Ikuti Kami</h4>
+            <div class="footer-social">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2025 SMA Negeri 5 Berkah. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+  </body>
+</html>

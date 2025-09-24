@@ -1,0 +1,16 @@
+<!-- Placeholder logo sebagai SVG inline untuk menggantikan logo.png -->
+<svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="25" cy="25" r="25" fill="#2c5aa0"/>
+  <circle cx="25" cy="25" r="20" fill="#ffffff"/>
+  <text x="25" y="30" text-anchor="middle" fill="#2c5aa0" font-family="Arial, sans-serif" font-size="14" font-weight="bold">SMA</text>
+  <circle cx="25" cy="15" r="2" fill="#d4af37"/>
+  <rect x="20" y="35" width="10" height="3" fill="#d4af37"/>
+</svg>
+
+<!-- 
+Untuk menggunakan placeholder ini:
+1. Copy SVG ini
+2. Ganti tag <img> dengan SVG ini, atau
+3. Simpan sebagai logo.svg dan gunakan sebagai src
+4. Untuk logo sebenarnya, ganti dengan file PNG/JPG logo sekolah
+-->
